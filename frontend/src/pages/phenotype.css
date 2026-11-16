@@ -1,0 +1,50 @@
+.ph-archive { height:100%; overflow:auto; color:#183c30; font-size:14px; }
+.ph-controls,.ph-summary,.ph-pair figure { background:#fff; border:1px solid #d3dfd7; }
+.ph-controls,.ph-summary { padding:16px 20px; }
+.ph-controls,.ph-result,.ph-summary footer { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+.ph-archive b { font-size:16px; }
+.ph-archive p { margin:4px 0 0; color:#52675c; }
+.ph-controls select { padding:6px; font:inherit; }
+.ph-pair { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:12px 0; }
+.ph-pair figure { margin:0; overflow:hidden; }
+.ph-pair figcaption { display:flex; align-items:center; justify-content:space-between; gap:6px; padding:10px 14px; }
+.ph-archive small { font-size:12px; color:#53675e; }
+.ph-pair img { display:block; width:100%; height:clamp(180px,34vh,370px); object-fit:contain; background:#172b26; }
+.ph-result { padding:14px 20px; border-left:3px solid #09803a; background:#e5f2e7; }
+.ph-result strong,.ph-summary dd { font:600 20px/1.4 Consolas,monospace; }
+.ph-summary { margin-top:12px; }
+.ph-summary dl { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; padding:12px 0; border-block:1px solid #d3dfd7; }
+.ph-summary dd { margin:2px 0; }
+.ph-summary footer { overflow-wrap:anywhere; }
+.ph-summary a { color:#097037; }
+@media(max-width:650px){.ph-archive { height:auto; }.ph-pair { grid-template-columns:1fr; }.ph-summary dl {grid-template-columns:1fr 1fr;}}
+.ph-tabs,.ph-run { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.ph-tabs button,.ph-run button { font:inherit; border:1px solid #bdcec4; padding:7px 14px; border-radius:6px; background:white; color:#215337; cursor:pointer; }
+.ph-tabs button[aria-pressed=true],.ph-run button { color:white; background:#09803a; }
+.ph-run button { margin-left:auto; }.ph-run button:disabled { opacity:.6; }
+.ph-research { display:grid; grid-template-columns:minmax(220px,1fr) minmax(0,2fr); gap:16px; margin:16px 0; }
+.ph-research figure { min-width:0; margin:0; padding:14px; border:1px solid #d3dfd7; }
+.ph-research figcaption { font-weight:600; margin-bottom:8px; }.ph-research img,.ph-plot svg { display:block; width:100%; height:auto; }.ph-plot text { font-size:12px; fill:#385343; }
+@media(max-width:740px){.ph-research { grid-template-columns:1fr; }}
+.ph-overview { display:flex; justify-content:space-between; align-items:center; gap:18px; background:#193e35; color:white; padding:20px; margin-bottom:18px; }
+.ph-overview img {width:28%;max-width:230px;max-height:142px;object-fit:contain;}
+.ph-overview h2,.ph-modal h2 {font-size:20px;margin:8px 0;}
+.ph-archive .ph-overview p,.ph-archive .ph-overview small {color:#daebe1;}
+.ph-overview button,.ph-modal button {font:inherit;padding:7px 12px;border-radius:5px;border:0;cursor:pointer;margin-top:12px;}
+.ph-overview button {background:#09803a;color:#fff;font-weight:600;border:1px solid #78ba91;}
+.ph-tabs button:last-child[aria-pressed=false] {background:#eaf6ee;color:#086631;border-color:#68a67c;}
+.ph-overview button:hover,.ph-run button:not(:disabled):hover {background:#076b31;}
+.ph-architecture {margin:18px 0;padding:14px;border:1px solid #d3dfd7;}
+.ph-architecture figcaption {font-size:16px;font-weight:600;}
+.ph-architecture img {display:block;width:min(100%,760px);max-height:310px;object-fit:contain;margin:12px auto 0;}
+.ph-plot {display:flex;flex-direction:column;justify-content:center;}
+.ph-research details {border:1px solid #d3dfd7;padding:10px;margin-bottom:8px;}
+.ph-research summary {cursor:pointer;font-weight:600;}
+.ph-modal {width:min(420px,90vw);padding:24px;border:0;border-radius:12px;color:#183c30;box-shadow:0 15px 60px #081f2755;}
+.ph-modal::backdrop {background:rgb(8 26 22 / 76%);}
+.ph-progress {display:flex;justify-content:space-between;margin:20px 0 6px;}
+.ph-modal progress {display:block;width:100%;accent-color:#09803a;}
+.ph-table-wrap {overflow-x:auto;padding:12px 0;}
+.ph-compare {width:100%;border-collapse:collapse;margin-bottom:8px;text-align:left;}
+.ph-compare th,.ph-compare td {padding:9px;border-bottom:1px solid #d3dfd7;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.ph-compare tr:last-child td {color:#09803a;font-weight:600;}

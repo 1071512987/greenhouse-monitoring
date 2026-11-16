@@ -1,0 +1,223 @@
+{
+  "n": 40,
+  "cases": [
+    {
+      "id": "45d6d8c6fd304e42b0090b3f81182470",
+      "prediction": 0,
+      "reference": 0
+    },
+    {
+      "id": "e96df3a303054ce2a3ce9f45731080ac",
+      "prediction": 0,
+      "reference": 0
+    },
+    {
+      "id": "7e449e76d03e47c3ad2d3fb090013df0",
+      "prediction": 0,
+      "reference": 0
+    },
+    {
+      "id": "82b495e1eaef4e42b716b3e8da986903",
+      "prediction": 0,
+      "reference": 0
+    },
+    {
+      "id": "11f2d75eb06144459afe95a92383b1d4",
+      "prediction": 0,
+      "reference": 0
+    },
+    {
+      "id": "118351d1134a4cd282d038321c108a9c",
+      "prediction": 0,
+      "reference": 0
+    },
+    {
+      "id": "f5d52a5407ba46fbb418abb6b5e3ee67",
+      "prediction": 0,
+      "reference": 0
+    },
+    {
+      "id": "8a7da78f5a454c958944d10d9542db92",
+      "prediction": 0,
+      "reference": 0
+    },
+    {
+      "id": "2999ef4f2ea64279b34ff62574608050",
+      "prediction": 0,
+      "reference": 0
+    },
+    {
+      "id": "37822c374b17453bb37e5de46167c4d0",
+      "prediction": 0,
+      "reference": 0
+    },
+    {
+      "id": "a170a23b42d6415981eb36aa50d361fb",
+      "prediction": 3,
+      "reference": 1
+    },
+    {
+      "id": "bf6cccf180f0456fb4a37d60e65ad324",
+      "prediction": 3,
+      "reference": 5
+    },
+    {
+      "id": "4fc272dc064b4037af88141fcb18bf61",
+      "prediction": 0,
+      "reference": 2
+    },
+    {
+      "id": "e05cf05c10ab4abb9f346c925e7cec7f",
+      "prediction": 0,
+      "reference": 3
+    },
+    {
+      "id": "85ff3bea992c448dafc80a6696531013",
+      "prediction": 4,
+      "reference": 5
+    },
+    {
+      "id": "bf39e32da477455ea2b83104a745dcc9",
+      "prediction": 3,
+      "reference": 1
+    },
+    {
+      "id": "150ea15c35ca447993113f163ffc6fa7",
+      "prediction": 3,
+      "reference": 2
+    },
+    {
+      "id": "b6561461409a413faddfb20e1bb43eaf",
+      "prediction": 5,
+      "reference": 5
+    },
+    {
+      "id": "b1d6649501754db3a02e0a7ad6d26cb0",
+      "prediction": 2,
+      "reference": 1
+    },
+    {
+      "id": "62c60c91b7144289b5616fcfc977197a",
+      "prediction": 5,
+      "reference": 3
+    },
+    {
+      "id": "c5e53e3a018b4ac6b09ad0e6c3e48eae",
+      "prediction": 6,
+      "reference": 5
+    },
+    {
+      "id": "767cdbd0617945299403643d50f10a57",
+      "prediction": 6,
+      "reference": 7
+    },
+    {
+      "id": "ce009364ca0c468c9ef928375f3fea99",
+      "prediction": 6,
+      "reference": 7
+    },
+    {
+      "id": "09487a48391c48f6baea3d488556a320",
+      "prediction": 0,
+      "reference": 0
+    },
+    {
+      "id": "6c5ffe7c254d486d88faa2b6a95e54cb",
+      "prediction": 0,
+      "reference": 4
+    },
+    {
+      "id": "e48a0d29f6a74e568c42caa19f720c23",
+      "prediction": 0,
+      "reference": 0
+    },
+    {
+      "id": "83e3d2e1b44b4574b22bf03ffb744247",
+      "prediction": 0,
+      "reference": 0
+    },
+    {
+      "id": "fbc3fd3aa82f49068687d91c9f1e7e98",
+      "prediction": 0,
+      "reference": 0
+    },
+    {
+      "id": "a638077523904b748570e0701bd3b87a",
+      "prediction": 0,
+      "reference": 0
+    },
+    {
+      "id": "fd96655023c5495697c02430cc765fbe",
+      "prediction": 0,
+      "reference": 0
+    },
+    {
+      "id": "e573087abe97454c94f970d9ae9e1788",
+      "prediction": 0,
+      "reference": 3
+    },
+    {
+      "id": "545b641e4a1a429baa6d0176127562fe",
+      "prediction": 0,
+      "reference": 3
+    },
+    {
+      "id": "068405086b6b4dd8a5d62b0bb3df170c",
+      "prediction": 0,
+      "reference": 0
+    },
+    {
+      "id": "ed819da1d699439ca680d24634bdfecb",
+      "prediction": 4,
+      "reference": 3
+    },
+    {
+      "id": "93b9cb07cb2145a9a502c51c4babf1e8",
+      "prediction": 0,
+      "reference": 0
+    },
+    {
+      "id": "49be58ff0a9540efb4f0f1a180357995",
+      "prediction": 0,
+      "reference": 0
+    },
+    {
+      "id": "e347f328ff4c4f9593a8606ca1752246",
+      "prediction": 0,
+      "reference": 0
+    },
+    {
+      "id": "4e4b5dfff2c9455a8de731c45d2ff9d0",
+      "prediction": 0,
+      "reference": 0
+    },
+    {
+      "id": "7a3cfe3147c04d9a83803c63795c521a",
+      "prediction": 0,
+      "reference": 0
+    },
+    {
+      "id": "75ca15067766492e8fabc6d7ac166ab8",
+      "prediction": 0,
+      "reference": 4
+    }
+  ],
+  "metrics": [
+    {
+      "label": "株高",
+      "r2": 0.8769
+    },
+    {
+      "label": "鲜重",
+      "r2": 0.7586
+    },
+    {
+      "label": "叶面积",
+      "r2": 0.7752
+    },
+    {
+      "label": "总红果数",
+      "r2": 0.5316
+    }
+  ]
+}

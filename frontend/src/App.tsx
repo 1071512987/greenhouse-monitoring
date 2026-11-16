@@ -12,9 +12,10 @@ export default function App() {
   const [sensorCategory, setSensorCategory] = useState<SensorCategoryId>('all')
   const [agentId, setAgentId] = useState<AgentId>('environment')
   const [question, setQuestion] = useState('')
-  if (page === 'home' || page === 'plaza') return <PortalPage page={page} question={question} onQuestionChange={setQuestion} onNavigate={setPage} onSelectAgent={(id) => { setAgentId(id); setPage('agent') }} />
+  const navigate = (next: PageId) => { if (next === 'sensors') setSensorCategory('all'); setPage(next) }
+  if (page === 'home' || page === 'plaza') return <PortalPage page={page} question={question} onQuestionChange={setQuestion} onNavigate={navigate} onSelectAgent={(id) => { setAgentId(id); setPage('agent') }} />
   return (
-    <AppShell page={page} sensorCategory={sensorCategory} agentId={agentId} onNavigate={setPage} onSensorCategoryChange={setSensorCategory} onAgentChange={setAgentId}>
+    <AppShell page={page} sensorCategory={sensorCategory} agentId={agentId} onNavigate={navigate} onSensorCategoryChange={setSensorCategory}>
       <Suspense fallback={<div className="state-panel"><span className="loader" /><b>正在载入工作区</b></div>}>
         {page === 'dashboard' ? <DashboardPage /> : page === 'sensors' ? <SensorsPage category={sensorCategory} /> : <AgentPage agentId={agentId} />}
       </Suspense>

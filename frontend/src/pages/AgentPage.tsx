@@ -6,6 +6,7 @@ import {
   Upload, Zap,
 } from 'lucide-react'
 import { DecisionTrace } from '../components/DecisionTrace'
+import { PhenotypeArchive } from './PhenotypeArchive'
 import { api } from '../lib/api'
 import { parseObservationFile } from '../lib/importData'
 import type { AgentId, AgentRun, Observation } from '../types'
@@ -30,6 +31,7 @@ const agentOperationalData: Record<AgentId, Array<[string, string]>> = {
 }
 
 export function AgentPage({ agentId }: AgentPageProps) {
+  if (agentId === 'phenotype') return <PhenotypeArchive />
   if (agentId === 'environment') return <EnvironmentAgent />
   if (agentId === 'machinery-qa') return <MachineryQaAgent />
   return <SpecialistAgent agentId={agentId} />

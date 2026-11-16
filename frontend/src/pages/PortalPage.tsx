@@ -1,11 +1,9 @@
 import { useState } from 'react'
 import { ArrowUp, ArrowUpRight, ArrowLeft, Sprout, Thermometer, FlaskConical, Dog, ScanLine, ChartNoAxesCombined, MessageCircle, LayoutGrid, Search } from 'lucide-react'
-import type { PageId } from '../components/AppShell'
+import { PortalHeader, type PageId } from '../components/AppShell'
 import type { AgentId } from '../types'
 import { agentCatalog } from '../lib/agentCatalog'
 import logo from '../assets/branding/huanong-agent-logo.webp'
-import wordmark from '../assets/branding/huanong-zhikong-wordmark.png'
-import university from '../assets/branding/hzau-logo-white.png'
 import './portal.css'
 
 const icons = [Thermometer, FlaskConical, Dog, ScanLine, ChartNoAxesCombined, MessageCircle]
@@ -26,11 +24,7 @@ export function PortalPage({ page, question, onQuestionChange, onNavigate, onSel
   const recommendation = agentCatalog.find((agent) => agent.id === matchAgent(submitted))!
   const ask = (text: string) => { if (text.trim()) { onQuestionChange(text); setSubmitted(text.trim()) } }
   return <div className="portal">
-    <header className="portal-header">
-      <button className="portal-brand" onClick={() => onNavigate('home')} aria-label="华农智控首页"><img src={logo} alt="华农智能体" /><img className="portal-wordmark" src={wordmark} alt="华农·智控" /></button>
-      <nav aria-label="平台导航"><button className={page === 'home' ? 'selected' : ''} onClick={() => onNavigate('home')}>智能问答</button><button className={page === 'plaza' ? 'selected' : ''} onClick={() => onNavigate('plaza')}>智能体广场</button><button onClick={() => onNavigate('dashboard')}>温室监控 <ArrowUpRight size={14} /></button><button onClick={() => onNavigate('sensors')}>传感器</button></nav>
-      <img className="portal-university" src={university} alt="华中农业大学" />
-    </header>
+    <PortalHeader page={page} onNavigate={onNavigate} />
     {page === 'home' ? <main className="portal-home">
       <div className="portal-greeting"><img src={logo} alt="" /><span>扎根农业 · 智见生长</span><h1>你好，今天有什么可以帮你？</h1><p>从温室环境到作物生长，让每一个农业问题都有方向。</p></div>
       <form className="portal-composer" onSubmit={(event) => { event.preventDefault(); ask(question) }}>

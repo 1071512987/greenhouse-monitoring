@@ -54,3 +54,28 @@
 .portal-recommendation { width: min(760px,100%); padding: 20px; margin-top: 20px; background: #f7faf8; border-radius: 14px; }.portal-recommendation > span { font-size: 12px; color: #09803a; }.portal-recommendation p { line-height: 1.7; }.portal-recommendation p + p { color: #849289; }.portal-recommendation button { display: flex; align-items: center; gap: 8px; border: 0; color: #09803a; background: transparent; padding: 0; }
 @media(max-width:900px) { .portal-header { padding: 0 20px; gap: 16px; }.portal-university { display: none; }.portal-header nav { margin-left: auto; gap: 15px; }.portal-agent-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media(max-width:600px) { .portal-header { height: auto; min-height: 76px; flex-wrap: wrap; padding: 16px; }.portal-header nav { width: 100%; justify-content: space-between; gap: 8px; }.portal-home { padding-top: 36px; }.portal-greeting h1 { font-size: 20px; }.portal-composer-bottom small { display: none; }.portal-composer-bottom button { margin-left: auto; }.portal-plaza-link { right: 24px; bottom: 24px; }.portal-agent-grid { grid-template-columns: 1fr; }.portal-plaza-heading { flex-direction: column; align-items: stretch; }.portal-plaza { padding: 25px 20px; }.portal-footer { flex-wrap: wrap; }.portal-footer span:last-child { display: none; } }
+.module-shell { height:100dvh; display:flex; flex-direction:column; background:#f5f8f6; }
+.module-shell .portal-header { background:white; flex:none; font-size:14px; }
+.module-shell .portal-header button { font:inherit; cursor:pointer; }
+.module-main { flex:1; min-height:0; display:flex; flex-direction:column; }
+.module-toolbar { background:white; border-bottom:1px solid #e1e9e3; display:flex; gap:12px; align-items:center; padding:8px 20px; }
+.module-toolbar h1 { font-size:20px; margin:0; color:#183c30; }
+.module-toolbar h1 button { padding:0; background:none; border:0; color:#09803a; font:inherit; cursor:pointer; }
+.module-toolbar h1 span { color:#88998d; }
+.module-toolbar select { font-size:14px; color:#183c30; border:1px solid #cbdacf; border-radius:6px; padding:5px 8px; }
+/* One document scrollbar; only the module title stays in view. */
+body:has(.portal, .module-shell) { overflow:visible; }
+.portal,.module-shell { height:auto; min-height:100dvh; overflow:visible; }
+.portal-header { height:56px; }
+.portal-home,.portal-plaza { min-height:calc(100dvh - 106px); }
+.module-toolbar { position:sticky; top:0; z-index:10; flex-wrap:wrap; }
+.module-main .workspace__content,
+.module-main :is(.agent-page,.sensors-page,.ph-archive,.trace-panel,.history-panel,.specialist-grid > article,.chat-stage) { height:auto; overflow:visible; }
+@media(min-width:901px) {
+  .module-main .dashboard-page { height:max(580px,calc(100dvh - 142px)); }
+}
+@media(max-width:600px) {
+  .portal-header { height:auto; min-height:0; padding:6px 16px; gap:2px; }
+  .portal-brand > img:first-child { height:30px; width:28px; }
+  .portal-header nav button { padding:6px 0; }
+}

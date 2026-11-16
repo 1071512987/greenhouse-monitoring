@@ -23,6 +23,7 @@ type server struct {
 func NewServer(frontendDir string) http.Handler {
 	s := &server{store: store.New(), engine: agent.NewRuleEngine(), frontendDir: frontendDir}
 	mux := http.NewServeMux()
+	mux.HandleFunc("POST /api/phenotype/predict", newPhenotypeHandler())
 	mux.HandleFunc("GET /api/health", s.health)
 	mux.HandleFunc("GET /api/dashboard", s.dashboard)
 	mux.HandleFunc("GET /api/sensors", s.sensors)
