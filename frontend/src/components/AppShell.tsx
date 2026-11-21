@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { getAgentDefinition } from '../lib/agentCatalog'
-import { sensorCategories } from '../lib/sensorCatalog'
-import type { AgentId, SensorCategoryId } from '../types'
+import { sensorVendors, sensorNavItems } from '../lib/sensorCatalog'
+import type { AgentId, SensorVendorId } from '../types'
 import logo from '../assets/branding/huanong-agent-logo.webp'
 import wordmark from '../assets/branding/huanong-zhikong-wordmark.png'
 import university from '../assets/branding/hzau-logo-white.png'
@@ -19,18 +19,16 @@ export function PortalHeader({ page, onNavigate }: Navigation) {
   </header>
 }
 
-export function AppShell({ page, sensorCategory, agentId, onNavigate, onSensorCategoryChange, children }: Navigation & {
-  sensorCategory: SensorCategoryId; agentId: AgentId
-  onSensorCategoryChange: (id: SensorCategoryId) => void; children: ReactNode
+export function AppShell({ page, sensorVendor, sensorId, agentId, onNavigate, onSelectSensor, children }: Navigation & {
+  sensorVendor: SensorVendorId; sensorId: string; agentId: AgentId
+  onSelectSensor: (vendor: SensorVendorId, id: string) => void; children: ReactNode
 }) {
   return <div className="module-shell">
     <PortalHeader page={page} onNavigate={onNavigate} />
     <main className="module-main">
       <div className="module-toolbar">
         <h1>{page === 'dashboard' ? '环境总览' : page === 'sensors' ? '传感器' : <><button onClick={() => onNavigate('plaza')}>智能体广场</button><span aria-hidden="true"> › </span>{getAgentDefinition(agentId).label}</>}</h1>
-        {page === 'sensors' && <select aria-label="设备分类" value={sensorCategory} onChange={event => onSensorCategoryChange(event.target.value as SensorCategoryId)}>
-          {sensorCategories.map(c => <option key={c.id} value={c.id}>{c.label}</option>)}
-        </select>}
+        {page === 'sensors' && <><select aria-label="设备来源" value={sensorVendor} onChange={e => onSelectSensor(e.target.value as SensorVendorId, 'all')}>{sensorVendors.map(v => <option key={v.id} value={v.id}>{v.label}</option>)}</select><select aria-label="设备分类" value={sensorId} onChange={e => onSelectSensor(sensorVendor,e.target.value)}><option value="all">全部设备</option>{sensorNavItems.filter(v=>v.vendorId===sensorVendor).map(v=><option key={v.id} value={v.id}>{v.label}</option>)}</select></>}
       </div>
       <section className="workspace__content">{children}</section>
     </main>
