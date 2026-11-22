@@ -9,6 +9,7 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
+	"time"
 
 	"greenhouse-monitoring/internal/agent"
 	"greenhouse-monitoring/internal/domain"
@@ -33,6 +34,7 @@ func NewServer(frontendDir string, st *store.Store) http.Handler {
 	mux.HandleFunc("GET /api/dashboard", s.dashboard)
 	mux.HandleFunc("GET /api/sensors", s.sensors)
 	mux.HandleFunc("GET /api/sensors/{id}/measurements", s.sensorMeasurements)
+	mux.HandleFunc("GET /api/sensors/{id}/export", s.exportSensor)
 	mux.HandleFunc("GET /api/agent/runs", s.agentRuns)
 	mux.HandleFunc("POST /api/agent/runs", s.createAgentRun)
 	mux.Handle("/api/assistant/", newAssistantProxy(assistantURL, os.Getenv("ASSISTANT_API_KEY")))
@@ -49,8 +51,13 @@ func writeJSON(w http.ResponseWriter, status int, value any) {
 func (s *server) health(w http.ResponseWriter, _ *http.Request) {
 	writeJSON(w, http.StatusOK, map[string]string{"status": "ok", "service": "greenhouse-api"})
 }
-func (s *server) dashboard(w http.ResponseWriter, _ *http.Request) {
-	writeJSON(w, http.StatusOK, s.store.Dashboard())
+func (s *server) dashboard(w http.ResponseWriter, r *http.Request) {
+	result, err := s.store.LiveDashboard(r.URL.Query().Get("device"))
+	if err != nil {
+		writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "读取真实看板数据失败"})
+		return
+	}
+	writeJSON(w, http.StatusOK, result)
 }
 func (s *server) sensors(w http.ResponseWriter, _ *http.Request) {
 	writeJSON(w, http.StatusOK, s.store.Sensors())
@@ -60,7 +67,20 @@ func (s *server) sensorMeasurements(w http.ResponseWriter, r *http.Request) {
 	id := r.PathValue("id")
 	page := atoiDefault(r.URL.Query().Get("page"), 1)
 	pageSize := atoiDefault(r.URL.Query().Get("pageSize"), 288)
-	result, err := s.store.MeasurementPoints(id, r.URL.Query().Get("metric"), page, pageSize)
+	start, end := r.URL.Query().Get("start"), r.URL.Query().Get("end")
+	for _, v := range []string{start, end} {
+		if v != "" {
+			if _, err := time.Parse("2006-01-02 15:04:05", v); err != nil {
+				writeJSON(w, 400, map[string]string{"error": "时间格式无效"})
+				return
+			}
+		}
+	}
+	if start != "" && end != "" && start > end {
+		writeJSON(w, 400, map[string]string{"error": "开始时间不能晚于结束时间"})
+		return
+	}
+	result, err := s.store.MeasurementPoints(id, r.URL.Query().Get("metric"), page, pageSize, start, end)
 	if err != nil {
 		writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "读取测量数据失败"})
 		return

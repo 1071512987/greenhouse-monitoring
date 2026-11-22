@@ -49,6 +49,7 @@ export interface MeasurementPoint {
 }
 
 export interface MeasurementPage {
+ stats?: {metric:string;label:string;unit:string;count:number;min:number;max:number;mean:number}[]
 	items: MeasurementPoint[]
 	total: number
 	page: number
@@ -59,14 +60,10 @@ export interface Zone { name: string; temperature: number; humidity: number; hea
 export interface Alert { id: string; severity: 'warning' | 'critical'; title: string; detail: string; time: string }
 
 export interface DashboardData {
-  latest: Observation
-  history: Observation[]
-  zones: Zone[]
-  alerts: Alert[]
-  online: number
-  total: number
-  updatedAt: string
-  efficiency: number
+  devices: { id: string; name: string; vendor: string; zone: string; status: 'online'|'stale'|'missing'; updatedAt: string; metrics: Measurement[] }[]
+  selected: string
+  history: MeasurementPoint[]
+  checkedAt: string
 }
 
 export interface AgentAction { device: string; command: string; reason: string; priority: 'high' | 'medium' | 'low' }

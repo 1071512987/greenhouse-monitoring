@@ -52,10 +52,10 @@ func TestDashboardAndSensors(t *testing.T) {
 		t.Fatalf("dashboard status=%d", dashboard.Code)
 	}
 	body := decodeMap(t, dashboard)
-	if _, ok := body["latest"]; !ok {
-		t.Fatal("dashboard must include latest")
+	if _, ok := body["devices"]; !ok {
+		t.Fatal("dashboard must include real device directory")
 	}
-	if history, ok := body["history"].([]any); !ok || len(history) < 12 {
+	if history, ok := body["history"].([]any); !ok || len(history) != 0 {
 		t.Fatalf("dashboard must include history, got %#v", body["history"])
 	}
 

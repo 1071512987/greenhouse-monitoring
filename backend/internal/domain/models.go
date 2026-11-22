@@ -108,8 +108,18 @@ type MeasurementPoint struct {
 }
 
 type MeasurementPage struct {
+	Stats    []MetricStats      `json:"stats"`
 	Items    []MeasurementPoint `json:"items"`
 	Total    int                `json:"total"`
 	Page     int                `json:"page"`
 	PageSize int                `json:"pageSize"`
+}
+type MetricStats struct {
+	Metric string  `json:"metric"`
+	Label  string  `json:"label"`
+	Unit   string  `json:"unit"`
+	Count  int     `json:"count"`
+	Min    float64 `json:"min"`
+	Max    float64 `json:"max"`
+	Mean   float64 `json:"mean"`
 }

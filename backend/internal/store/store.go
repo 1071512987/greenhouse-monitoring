@@ -190,7 +190,7 @@ func (s *Store) InsertMeasurements(vendor string, rows []domain.Measurement) err
 }
 
 // MeasurementPoints 按时间点分页返回某台设备的测量值，每页按时间升序排列。
-func (s *Store) MeasurementPoints(deviceID, metric string, page, pageSize int) (domain.MeasurementPage, error) {
+func (s *Store) MeasurementPoints(deviceID, metric string, page, pageSize int, bounds ...string) (domain.MeasurementPage, error) {
 	if page < 1 {
 		page = 1
 	}
@@ -205,12 +205,40 @@ func (s *Store) MeasurementPoints(deviceID, metric string, page, pageSize int) (
 	table := s.tableForDevice(deviceID)
 	where := "device_id = ?"
 	args := []any{deviceID}
+	if len(bounds) == 2 {
+		if bounds[0] != "" {
+			where += " AND recorded_at >= ?"
+			args = append(args, bounds[0])
+		}
+		if bounds[1] != "" {
+			where += " AND recorded_at <= ?"
+			args = append(args, bounds[1])
+		}
+	}
 	if metric != "" {
 		where += " AND metric = ?"
 		args = append(args, metric)
 	}
 
 	var total int
+	result.Stats = []domain.MetricStats{}
+	statRows, err := s.db.Query(fmt.Sprintf("SELECT metric,MAX(label),unit,COUNT(*),MIN(value),MAX(value),AVG(value) FROM %s WHERE %s GROUP BY metric,unit ORDER BY metric", table, where), args...)
+	if err != nil {
+		return result, err
+	}
+	for statRows.Next() {
+		var v domain.MetricStats
+		if err = statRows.Scan(&v.Metric, &v.Label, &v.Unit, &v.Count, &v.Min, &v.Max, &v.Mean); err != nil {
+			statRows.Close()
+			return result, err
+		}
+		result.Stats = append(result.Stats, v)
+	}
+	err = statRows.Err()
+	statRows.Close()
+	if err != nil {
+		return result, err
+	}
 	if err := s.db.QueryRow(fmt.Sprintf("SELECT COUNT(DISTINCT recorded_at) FROM %s WHERE %s", table, where), args...).Scan(&total); err != nil {
 		return result, err
 	}

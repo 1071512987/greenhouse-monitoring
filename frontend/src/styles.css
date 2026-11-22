@@ -23,6 +23,10 @@
 
 * { box-sizing: border-box; }
 html, body, #root { margin: 0; min-width: 320px; min-height: 100%; }
+.sensor-export{display:flex;align-items:end;gap:12px;flex-wrap:wrap;padding:14px;margin-bottom:14px;background:white;border:1px solid #cbdacf;font-size:14px}
+.sensor-export label{display:grid;gap:5px}.sensor-export input,.sensor-export button{font:inherit;padding:8px;border:1px solid #cbdacf;border-radius:4px}
+.sensor-export button{background:#09803a;color:white;cursor:pointer}.sensor-export button:disabled{opacity:.6;cursor:wait}
+.sensor-export small{font-size:12px;color:#60766b}.sensor-export [role=alert]{width:100%;color:#a44228}
 body { min-height: 100vh; overflow: hidden; }
 button, input { font: inherit; }
 button { color: inherit; }
@@ -293,7 +297,7 @@ body { font-size: 14px; }
 }
 
 /* Sensor history detail */
-.sensor-detail-page { display: grid; grid-template-rows: auto auto minmax(260px, 1fr); gap: 12px; height: 100%; overflow: auto; }
+.sensor-detail-page { display: grid; grid-auto-rows: auto; align-content: start; gap: 12px; height: auto; overflow: visible; }
 .sensor-detail-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .sensor-detail-back { display: inline-flex; align-items: center; gap: 6px; padding: 8px 11px; border: 1px solid var(--line); color: var(--pine); background: var(--paper); font-size: 12px; cursor: pointer; }
 .sensor-detail-back:hover { border-color: #8caf99; background: var(--theme-soft); }
@@ -305,6 +309,7 @@ body { font-size: 14px; }
 .sensor-detail-meta { color: var(--muted); font-size: 12px; }
 .sensor-detail-page > .sensor-metrics { flex: none; }
 .sensor-history-panel { display: flex; min-height: 0; flex-direction: column; }
+.sensor-history-panel > .sensor-table-wrap { min-height: 0; }
 .sensor-history-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12px; }
 .sensor-history-toolbar > div { display: flex; align-items: center; gap: 8px; }
 .sensor-history-toolbar button { padding: 6px 10px; border: 1px solid var(--line); color: var(--pine); background: var(--paper); font-size: 12px; cursor: pointer; }

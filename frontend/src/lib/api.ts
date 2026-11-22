@@ -15,10 +15,12 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export const api = {
-  dashboard: () => request<DashboardData>('/api/dashboard'),
+  dashboard: (device = 'indoor-air') => request<DashboardData>('/api/dashboard?device=' + encodeURIComponent(device)),
   sensors: () => request<Sensor[]>('/api/sensors'),
-	sensorMeasurements: (id: string, params: { page?: string; pageSize?: string; metric?: string }) => {
+	sensorMeasurements: (id: string, params: { page?: string; pageSize?: string; metric?: string; start?:string; end?:string }) => {
 		const search = new URLSearchParams()
+  if(params.start)search.set('start',params.start)
+  if(params.end)search.set('end',params.end)
 		if (params.page) search.set('page', params.page)
 		if (params.pageSize) search.set('pageSize', params.pageSize)
 		if (params.metric) search.set('metric', params.metric)
