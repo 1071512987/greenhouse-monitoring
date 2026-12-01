@@ -1,9 +1,9 @@
 import { useState, type ReactNode } from 'react'
 import {
-  Bot, ChevronRight, Dog, LayoutDashboard, Menu, MessageCircleQuestion,
-  Radio, ScanLine, Sprout, TestTubes, X,
+  Bot, ChevronRight, LayoutDashboard, Menu, MessageCircleQuestion,
+  Radio, Sprout, X,
 } from 'lucide-react'
-import { agentCatalog, getAgentDefinition } from '../lib/agentCatalog'
+import { getAgentDefinition } from '../lib/agentCatalog'
 import { getSensorNavItem, getSensorVendor, sensorNavItems, sensorVendors } from '../lib/sensorCatalog'
 import type { AgentId, SensorVendorId } from '../types'
 import agentLogo from '../assets/branding/huanong-agent-logo.webp'
@@ -20,15 +20,6 @@ const navigation = [
   { id: 'agent' as const, label: '智能体中心', hint: '六类专职智能体', icon: Bot },
 ]
 
-const agentIcons = {
-  environment: Bot,
-  fertilizer: TestTubes,
-  'robot-dog': Dog,
-  phenotype: ScanLine,
-  'crop-model': Sprout,
-  'machinery-qa': MessageCircleQuestion,
-}
-
 interface AppShellProps {
   page: PageId
   sensorVendor: SensorVendorId
@@ -36,11 +27,10 @@ interface AppShellProps {
   agentId: AgentId
   onNavigate: (page: PageId) => void
   onSelectSensor: (vendor: SensorVendorId, id: string) => void
-  onAgentChange: (agent: AgentId) => void
   children: ReactNode
 }
 
-export function AppShell({ page, sensorVendor, sensorId, agentId, onNavigate, onSelectSensor, onAgentChange, children }: AppShellProps) {
+export function AppShell({ page, sensorVendor, sensorId, agentId, onNavigate, onSelectSensor, children }: AppShellProps) {
   const [open, setOpen] = useState(false)
   const [openVendor, setOpenVendor] = useState<SensorVendorId | null>(sensorVendor)
   const current = navigation.find((item) => item.id === page)!
@@ -48,11 +38,6 @@ export function AppShell({ page, sensorVendor, sensorId, agentId, onNavigate, on
   const sensorCurrentItem = getSensorNavItem(sensorId)
   const agentCurrent = getAgentDefinition(agentId)
   const navigate = (next: PageId) => { onNavigate(next); setOpen(false) }
-  const selectAgent = (nextAgent: AgentId) => {
-    onAgentChange(nextAgent)
-    onNavigate('agent')
-    setOpen(false)
-  }
 
   return (
     <div className="app-shell">
@@ -64,17 +49,16 @@ export function AppShell({ page, sensorVendor, sensorId, agentId, onNavigate, on
           {navigation.map((item) => {
             const Icon = item.icon
             const isSensorParent = item.id === 'sensors'
-            const isAgentParent = item.id === 'agent'
-            const isGroup = isSensorParent || isAgentParent
+            const isGroup = isSensorParent
             const active = page === item.id
             return <div className={isGroup ? 'navigation__group' : undefined} key={item.id}>
               <button
                 className={active ? (isGroup ? 'is-parent-active' : 'is-active') : ''}
-                onClick={() => isSensorParent ? (setOpenVendor(sensorVendor), onSelectSensor(sensorVendor, 'all')) : isAgentParent ? selectAgent(agentId) : navigate(item.id)}
+                onClick={() => isSensorParent ? (setOpenVendor(sensorVendor), onSelectSensor(sensorVendor, 'all')) : navigate(item.id === 'agent' ? 'plaza' : item.id)}
                 aria-expanded={isGroup ? active : undefined}
               >
                 <Icon size={18} /><span><b>{item.label}</b><small>{item.hint}</small></span>
-                {isGroup ? <ChevronRight className={`navigation__chevron ${active ? 'is-open' : ''}`} size={14} /> : null}
+                {isSensorParent ? <ChevronRight className={`navigation__chevron ${active ? 'is-open' : ''}`} size={14} /> : null}
               </button>
               {isSensorParent && active ? <div className="navigation__sub" aria-label="传感器来源">
                 {sensorVendors.map((vendor) => {
@@ -95,14 +79,6 @@ export function AppShell({ page, sensorVendor, sensorId, agentId, onNavigate, on
                       </button>)}
                     </> : null}
                   </div>
-                })}
-              </div> : null}
-              {isAgentParent && active ? <div className="navigation__sub navigation__sub--agents" aria-label="智能体分类">
-                {agentCatalog.map((agent) => {
-                  const AgentIcon = agentIcons[agent.id]
-                  return <button className={agentId === agent.id ? 'is-active' : ''} onClick={() => selectAgent(agent.id)} key={agent.id}>
-                    <AgentIcon size={14} /><span><b>{agent.shortLabel}</b><small>{agent.hint}</small></span>
-                  </button>
                 })}
               </div> : null}
             </div>
