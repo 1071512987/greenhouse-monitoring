@@ -21,3 +21,6 @@ export const agentCatalog: AgentDefinition[] = [
 export function getAgentDefinition(id: AgentId) {
   return agentCatalog.find((agent) => agent.id === id) ?? agentCatalog[0]
 }
+
+// Keep the full catalog for restoring hidden workspaces.
+export const visibleAgentIds: AgentId[] = ['environment', 'phenotype']

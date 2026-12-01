@@ -11,13 +11,9 @@ type Traits = { height: number; weight: number; area: number; fruit: number }
 const fields = [['height','株高','cm'],['weight','鲜重','g'],['area','叶面积','cm²'],['fruit','红果数','个']] as const
 type Result = { gt: Traits; prediction: Traits }
 async function analyze(id:string, signal:AbortSignal): Promise<Result> {
-  const keys = await crypto.subtle.generateKey({name:'RSA-OAEP',modulusLength:4096,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},false,['encrypt','decrypt'])
-  const pub = new Uint8Array(await crypto.subtle.exportKey('spki',keys.publicKey))
-  const response = await fetch('/api/phenotype/predict',{method:'POST',signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({id,publicKey:btoa(String.fromCharCode(...pub))})})
+  const response = await fetch('/api/phenotype/predict',{method:'POST',signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({id})})
   if (!response.ok) throw Error()
-  const {ciphertext} = await response.json()
-  const clear = await crypto.subtle.decrypt({name:'RSA-OAEP'},keys.privateKey,Uint8Array.from(atob(ciphertext),c=>c.charCodeAt(0)))
-  const record = JSON.parse(new TextDecoder().decode(clear))
+  const record = await response.json()
   if(record.status!=='ok' || record.source!=='gt_example' || record.id!==id || !fields.every(([k])=>Number.isFinite(record.gt?.[k]) && Number.isFinite(record.prediction?.[k]))) throw Error()
   return record
 }
@@ -57,7 +53,7 @@ function SinglePlant({sample}: {sample: Archive['cases'][number]}) {
     <div aria-live="polite">{result ? <div className="ph-table-wrap"><table className="ph-compare"><thead><tr><th>四性状对照</th>{fields.map(([k,label,unit])=><th key={k}>{label}（{unit}）</th>)}</tr></thead><tbody>
       <tr><th scope="row">GT 实测值</th>{fields.map(([k])=><td key={k}>{Number(result.gt[k].toFixed(2))}</td>)}</tr>
       <tr><th scope="row">估计值</th>{fields.map(([k])=><td key={k}>{result.prediction[k]}</td>)}</tr>
-    </tbody></table></div> : <p>{status === 'error' ? '未收到有效的加密结果，请确认服务已启动，并通过 localhost 或 HTTPS 访问后重试。' : status === 'running' ? '任务运行中…' : '选好样本后，点击运行分析。'}</p>}</div></section>
+    </tbody></table></div> : <p>{status === 'error' ? '未收到有效的分析结果，请确认服务已启动后重试。' : status === 'running' ? '任务运行中…' : '选好样本后，点击运行分析。'}</p>}</div></section>
     {status==='running' && <dialog ref={dialog} className="ph-modal" aria-labelledby="ph-task-title" onCancel={e=>{e.preventDefault();setStatus('idle')}}>
       <small>TomGroundFormer</small><h2 id="ph-task-title">单株表型分析</h2><p>{sample.id}</p>
       <div className="ph-progress"><span>{progress<5?'载入样本':progress<43?'准备分析':progress<94?'估计四项性状':'生成对照表'}</span><b>{progress}%</b></div>

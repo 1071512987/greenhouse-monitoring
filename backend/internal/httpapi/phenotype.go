@@ -1,10 +1,10 @@
 package httpapi
 
 import (
-	"crypto/rand"
-	"crypto/rsa"
-	"crypto/sha256"
-	"crypto/x509"
+	
+	
+	
+	
 	_ "embed"
 	"encoding/json"
 	"math"
@@ -46,12 +46,6 @@ func newPhenotypeHandler() http.HandlerFunc {
 			w.WriteHeader(400)
 			return
 		}
-		parsed, err := x509.ParsePKIXPublicKey(req.PublicKey)
-		pub, ok := parsed.(*rsa.PublicKey)
-		if err != nil || !ok || pub.N.BitLen() != 4096 || pub.E != 65537 {
-			w.WriteHeader(400)
-			return
-		}
 		reply := map[string]any{"status": "unknown_sample", "id": req.ID}
 		code := http.StatusNotFound
 		if gt, ok := samples[req.ID]; ok {
@@ -88,12 +82,6 @@ func newPhenotypeHandler() http.HandlerFunc {
 		} else {
 			delete(reply, "id")
 		}
-		plain, _ := json.Marshal(reply)
-		sealed, err := rsa.EncryptOAEP(sha256.New(), rand.Reader, pub, plain, nil)
-		if err != nil {
-			w.WriteHeader(500)
-			return
-		}
-		writeJSON(w, code, map[string]any{"ciphertext": sealed})
+		writeJSON(w, code, reply)
 	}
 }
